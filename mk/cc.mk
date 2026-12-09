@@ -43,12 +43,13 @@ ifeq (${CC_TYPE}, clang) # Clang
 CC	= clang
 CFLAGS += -Werror -Weverything
 CFLAGS += -Wno-format-nonliteral
+CFLAGS += -Wno-implicit-void-ptr-cast
 CFLAGS += -Wno-padded
 CFLAGS += -Wno-shorten-64-to-32
-CFLAGS += -Wno-unsafe-buffer-usage
-CFLAGS += -Wno-thread-safety-negative
 CFLAGS += -Wno-thread-safety-analysis
+CFLAGS += -Wno-thread-safety-negative
 CFLAGS += -Wno-unknown-warning-option
+CFLAGS += -Wno-unsafe-buffer-usage
 ifeq (${HOST_OS}, Darwin) # Darwin
 CFLAGS += -Wno-poison-system-directories
 CFLAGS += -Wno-unknown-warning-option
