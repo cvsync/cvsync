@@ -125,20 +125,20 @@ distfile_parse(FILE *fp)
 
 		if (da->da_size == max) {
 			struct distent *newptr;
-			size_t old = max, new = old + 4;
+			size_t old_size = max, new_size = max + 4;
 
-			if ((newptr = malloc(new * sizeof(*newptr))) == NULL) {
+			if ((newptr = malloc(new_size * sizeof(*newptr))) == NULL) {
 				logmsg_err("%s", strerror(errno));
 				distfile_close(da);
 				return (NULL);
 			}
 
 			if (da->da_patterns != NULL) {
-				(void)memcpy(newptr, da->da_patterns, old * sizeof(*newptr));
+				(void)memcpy(newptr, da->da_patterns, old_size * sizeof(*newptr));
 				free(da->da_patterns);
 			}
 			da->da_patterns = newptr;
-			max = new;
+			max = new_size;
 		}
 
 		de = &da->da_patterns[da->da_size];

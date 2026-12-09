@@ -122,20 +122,20 @@ refuse_parse(FILE *fp)
 
 		if (ra->ra_size == max) {
 			char **newptr;
-			size_t old = max, new = old + 4;
+			size_t old_size = max, new_size = max + 4;
 
-			if ((newptr = malloc(new * sizeof(*newptr))) == NULL) {
+			if ((newptr = malloc(new_size * sizeof(*newptr))) == NULL) {
 				logmsg_err("%s", strerror(errno));
 				refuse_close(ra);
 				return (NULL);
 			}
 
 			if (ra->ra_patterns != NULL) {
-				(void)memcpy(newptr, ra->ra_patterns, old * sizeof(*newptr));
+				(void)memcpy(newptr, ra->ra_patterns, old_size * sizeof(*newptr));
 				free(ra->ra_patterns);
 			}
 			ra->ra_patterns = newptr;
-			max = new;
+			max = new_size;
 		}
 
 		if ((pat = refuse_parse_pattern(fp)) == NULL) {
@@ -172,19 +172,19 @@ refuse_parse_pattern(FILE *fp)
 			break;
 		if (n == max) {
 			char *newptr;
-			size_t old = max, new = old + 32;
+			size_t old_size = max, new_size = max + 32;
 
-			if ((newptr = malloc(new + 1)) == NULL) {
+			if ((newptr = malloc(new_size + 1)) == NULL) {
 				logmsg_err("%s", strerror(errno));
 				free(tok);
 				return (NULL);
 			}
 
-			(void)memcpy(newptr, tok, old);
+			(void)memcpy(newptr, tok, old_size);
 			free(tok);
 
 			tok = newptr;
-			max = new;
+			max = new_size;
 		}
 
 		tok[n++] = (char)c;

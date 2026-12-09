@@ -477,20 +477,20 @@ access_parse(FILE *fp)
 
 		if (aca->aca_size == max) {
 			struct aclent *newptr;
-			size_t old = max, new = old + 4;
+			size_t old_size = max, new_size = max + 4;
 
-			if ((newptr = malloc(new * sizeof(*newptr))) == NULL) {
+			if ((newptr = malloc(new_size * sizeof(*newptr))) == NULL) {
 				logmsg_err("ACL: %s", strerror(errno));
 				access_close(aca);
 				return (NULL);
 			}
 
 			if (aca->aca_patterns != NULL) {
-				(void)memcpy(newptr, aca->aca_patterns, old * sizeof(*newptr));
+				(void)memcpy(newptr, aca->aca_patterns, old_size * sizeof(*newptr));
 				free(aca->aca_patterns);
 			}
 			aca->aca_patterns = newptr;
-			max = new;
+			max = new_size;
 		}
 		aclp = &aca->aca_patterns[aca->aca_size++];
 

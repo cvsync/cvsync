@@ -60,7 +60,7 @@ updater_list(struct updater_args *uda)
 bool
 updater_list_fetch(struct updater_args *uda)
 {
-	uint8_t *cmd = uda->uda_cmd, *new;
+	uint8_t *cmd = uda->uda_cmd, *newptr;
 	size_t namelen, relnamelen, commentlen, len;
 
 	if (!mux_recv(uda->uda_mux, MUX_UPDATER_IN, cmd, 3))
@@ -97,14 +97,14 @@ updater_list_fetch(struct updater_args *uda)
 	if (commentlen > 0) {
 		if (!mux_recv(uda->uda_mux, MUX_UPDATER_IN, cmd, commentlen))
 			return (false);
-		new = (uint8_t *)uda->uda_buffer;
+		newptr = (uint8_t *)uda->uda_buffer;
 		for (len = 0 ; len < commentlen ; len++) {
 			if (isprint((int)(cmd[len])))
-				new[len] = cmd[len];
+				newptr[len] = cmd[len];
 			else
-				new[len] = '.';
+				newptr[len] = '.';
 		}
-		new[commentlen] = '\0';
+		newptr[commentlen] = '\0';
 	} else {
 		*((uint8_t *)uda->uda_buffer) = '\0';
 	}

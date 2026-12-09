@@ -567,19 +567,19 @@ dircmp_rcs_remove(struct dircmp_args *dca)
 			return (false);
 		case DIRCMP_DOWN:
 			if (c == n) {
-				size_t *newp, old = n, new = old * 2;
+				size_t *newptr, old_size = n, new_size = n * 2;
 
-				newp = malloc(new * sizeof(*newp));
-				if (newp == NULL) {
+				newptr = malloc(new_size * sizeof(*newptr));
+				if (newptr == NULL) {
 					free(plen_stack);
 					return (false);
 				}
-				(void)memcpy(newp, plen_stack, old * sizeof(*newp));
-				(void)memset(&newp[old], 0, (new - old) * sizeof(*newp));
+				(void)memcpy(newptr, plen_stack, old_size * sizeof(*newptr));
+				(void)memset(&newptr[old_size], 0, (new_size - old_size) * sizeof(*newptr));
 
 				free(plen_stack);
-				plen_stack = newp;
-				n = new;
+				plen_stack = newptr;
+				n = new_size;
 			}
 			plen_stack[c++] = dca->dca_pathlen;
 

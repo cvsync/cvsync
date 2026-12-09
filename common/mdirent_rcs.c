@@ -269,12 +269,12 @@ mopendir_rcs(char *path, size_t pathlen, size_t pathmax,
 		if (n == 0) {
 			n = sv_n;
 		} else {
-			struct mdirent_rcs *newp;
+			struct mdirent_rcs *newptr;
 
 			rewinddir(dirp);
 
 			max += n;
-			if ((newp = malloc(max * sizeof(*newp))) == NULL) {
+			if ((newptr = malloc(max * sizeof(*newptr))) == NULL) {
 				logmsg_err("%s", strerror(errno));
 				if (mdp != NULL)
 					free(mdp);
@@ -284,12 +284,12 @@ mopendir_rcs(char *path, size_t pathlen, size_t pathmax,
 			n = sv_n;
 			if (mdp != NULL) {
 				if (n > 0) {
-					(void)memcpy(newp, mdp,
-						     n * sizeof(*newp));
+					(void)memcpy(newptr, mdp,
+						     n * sizeof(*newptr));
 				}
 				free(mdp);
 			}
-			mdp = newp;
+			mdp = newptr;
 
 			if (pthread_mutex_lock(&mdirent_mtx) != 0) {
 				free(mdp);

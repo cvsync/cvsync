@@ -378,11 +378,11 @@ rcslib_parse_delta(struct rcslib_file *rcs, char *sp, const char *bp)
 
 	for (;;) {
 		if (delta->rd_count == delta->rd_size) {
-			size_t size = delta->rd_size, new;
+			size_t size = delta->rd_size, new_size;
 
-			new = (size == 0) ? 32 : size * 4;
+			new_size = (size == 0) ? 32 : size * 4;
 
-			rev = malloc(new * RCSLIB_REVISION_SIZE);
+			rev = malloc(new_size * RCSLIB_REVISION_SIZE);
 			if (rev == NULL) {
 				if (delta->rd_rev != NULL)
 					free(delta->rd_rev);
@@ -392,9 +392,9 @@ rcslib_parse_delta(struct rcslib_file *rcs, char *sp, const char *bp)
 				(void)memcpy(rev, delta->rd_rev, size * RCSLIB_REVISION_SIZE);
 				free(delta->rd_rev);
 			}
-			(void)memset(rev + size, 0, (new - size) * RCSLIB_REVISION_SIZE);
+			(void)memset(rev + size, 0, (new_size - size) * RCSLIB_REVISION_SIZE);
 			delta->rd_rev = rev;
-			delta->rd_size = new;
+			delta->rd_size = new_size;
 		}
 
 		/* num */
@@ -662,9 +662,9 @@ rcslib_parse_access(char *sp, const char *bp, struct rcslib_access *access)
 
 	for (;;) {
 		if (access->ra_count == access->ra_size) {
-			size_t size = access->ra_size, new = size + 4;
+			size_t size = access->ra_size, new_size = size + 4;
 
-			if ((id = malloc(new * RCSID_SIZE)) == NULL) {
+			if ((id = malloc(new_size * RCSID_SIZE)) == NULL) {
 				if (access->ra_id != NULL)
 					free(access->ra_id);
 				return (NULL);
@@ -674,7 +674,7 @@ rcslib_parse_access(char *sp, const char *bp, struct rcslib_access *access)
 				free(access->ra_id);
 			}
 			access->ra_id = id;
-			access->ra_size = new;
+			access->ra_size = new_size;
 		}
 
 		id = &access->ra_id[access->ra_count++];
@@ -735,11 +735,11 @@ rcslib_parse_symbols(char *sp, const char *bp, struct rcslib_symbols *symbols)
 
 	for (;;) {
 		if (symbols->rs_count == symbols->rs_size) {
-			size_t size = symbols->rs_size, new;
+			size_t size = symbols->rs_size, new_size;
 
-			new = (size == 0) ? 32 : size * 4;
+			new_size = (size == 0) ? 32 : size * 4;
 
-			sym = malloc(new * RCSLIB_SYMBOL_SIZE);
+			sym = malloc(new_size * RCSLIB_SYMBOL_SIZE);
 			if (sym == NULL) {
 				if (symbols->rs_symbols != NULL)
 					free(symbols->rs_symbols);
@@ -750,7 +750,7 @@ rcslib_parse_symbols(char *sp, const char *bp, struct rcslib_symbols *symbols)
 				free(symbols->rs_symbols);
 			}
 			symbols->rs_symbols = sym;
-			symbols->rs_size = new;
+			symbols->rs_size = new_size;
 		}
 
 		sym = &symbols->rs_symbols[symbols->rs_count++];
@@ -815,9 +815,9 @@ rcslib_parse_locks(char *sp, const char *bp, struct rcslib_locks *locks)
 
 	for (;;) {
 		if (locks->rl_count == locks->rl_size) {
-			size_t size = locks->rl_size, new = size + 4;
+			size_t size = locks->rl_size, new_size = size + 4;
 
-			if ((lock = malloc(new * RCSLIB_LOCK_SIZE)) == NULL) {
+			if ((lock = malloc(new_size * RCSLIB_LOCK_SIZE)) == NULL) {
 				if (locks->rl_locks != NULL)
 					free(locks->rl_locks);
 				return (NULL);
@@ -827,7 +827,7 @@ rcslib_parse_locks(char *sp, const char *bp, struct rcslib_locks *locks)
 				free(locks->rl_locks);
 			}
 			locks->rl_locks = lock;
-			locks->rl_size = new;
+			locks->rl_size = new_size;
 		}
 
 		lock = &locks->rl_locks[locks->rl_count++];
@@ -1045,9 +1045,9 @@ rcslib_parse_branches(char *sp, const char *bp, struct rcslib_branches *branches
 
 	for (;;) {
 		if (branches->rb_count == branches->rb_size) {
-			size_t size = branches->rb_size, new = size + 4;
+			size_t size = branches->rb_size, new_size = size + 4;
 
-			if ((num = malloc(new * RCSNUM_SIZE)) == NULL) {
+			if ((num = malloc(new_size * RCSNUM_SIZE)) == NULL) {
 				if (branches->rb_num != NULL)
 					free(branches->rb_num);
 				return (NULL);
@@ -1057,7 +1057,7 @@ rcslib_parse_branches(char *sp, const char *bp, struct rcslib_branches *branches
 				free(branches->rb_num);
 			}
 			branches->rb_num = num;
-			branches->rb_size = new;
+			branches->rb_size = new_size;
 		}
 
 		num = &branches->rb_num[branches->rb_count++];
