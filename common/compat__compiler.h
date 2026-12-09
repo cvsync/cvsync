@@ -6,14 +6,14 @@
 #define	CVSYNC_COMPAT__COMPILER_H
 
 /*
- * Clang : -Wimplicit-fallthrough
+ * GCC or Clang : -Wimplicit-fallthrough
  */
 
-/* Clang */
+/* GCC or Clang */
 #ifndef FALLTHROUGH
-#if defined(__clang__)
+#if defined(__GNUC__) || defined(__clang__)
 #define	FALLTHROUGH	__attribute__((fallthrough))
-#endif /* defined(__clang__) */
+#endif /* defined(__GNUC__) || defined(__clang__) */
 #endif /* FALLTHROUGH */
 
 #ifndef FALLTHROUGH
