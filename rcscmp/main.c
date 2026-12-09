@@ -4,6 +4,7 @@
 
 #include <sys/types.h>
 #include <sys/mman.h>
+#include <sys/stat.h>
 
 #include <stdio.h>
 #include <stdlib.h>
@@ -32,7 +33,6 @@ main(int argc, char *argv[])
 	struct stat st;
 	uint8_t hash[2][HASH_MAXLEN];
 	void *addr;
-	off_t size;
 	int fd, i;
 
 	if (argc != 3) {
@@ -97,7 +97,7 @@ main(int argc, char *argv[])
 
 		rcslib_destroy(rcs);
 
-		if (munmap(addr, (size_t)size) == -1) {
+		if (munmap(addr, (size_t)st.st_size) == -1) {
 			(void)fprintf(stderr, "%s: %s\n", fname, strerror(errno));
 			exit(EXIT_FAILURE);
 		}

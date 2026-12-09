@@ -4,8 +4,10 @@
 
 #include <sys/types.h>
 #include <sys/mman.h>
+#include <sys/stat.h>
 #include <sys/uio.h>
 
+#include <stdint.h>
 #include <stdio.h>
 #include <stdlib.h>
 
@@ -32,7 +34,6 @@ main(int argc, char *argv[])
 	struct rcslib_file *rcs;
 	struct stat st;
 	void *addr;
-	off_t size;
 	int fd, ch;
 	bool quiet = false;
 	bool verbose = false;
@@ -101,12 +102,12 @@ main(int argc, char *argv[])
 		}
 
 		if (close(fd) == -1) {
-			(void)fprintf(stderr, "%s: %jd\n", fname, strerror(errno));
+			(void)fprintf(stderr, "%s: %s\n", fname, strerror(errno));
 			(void)munmap(addr, (size_t)st.st_size);
 			exit(EXIT_FAILURE);
 		}
 
-		if ((rcs = rcslib_init(addr, size)) != NULL) {
+		if ((rcs = rcslib_init(addr, st.st_size)) != NULL) {
 			if (verbose) {
 				if (!rcscan_dump(rcs))
 					(void)printf("ERROR: %s\n", fname);
@@ -119,7 +120,7 @@ main(int argc, char *argv[])
 			(void)printf("ERROR: %s\n", fname);
 		}
 
-		if (munmap(addr, (size_t)size) == -1) {
+		if (munmap(addr, (size_t)st.st_size) == -1) {
 			(void)fprintf(stderr, "%s: %s\n", fname, strerror(errno));
 			exit(EXIT_FAILURE);
 		}
